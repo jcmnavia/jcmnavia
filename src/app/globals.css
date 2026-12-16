@@ -1,0 +1,158 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Signal palette: one saturated blue, one deep navy, two cool lights,
+     and amber reserved for "this is the active thing". */
+  --color-cobalt: #2036e6;
+  --color-cobalt-deep: #1526b4;
+  --color-ink: #0a0f2c;
+  --color-ink-soft: #141a3f;
+  --color-fog: #e8ecf7;
+  --color-paper: #f8f9fd;
+  --color-amber: #ffb81f;
+  --color-added: #7be3b0;
+  --color-removed: #ff9c9c;
+
+  --font-display: var(--font-shoulders), 'Arial Narrow', sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, 'SF Mono', monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-amber);
+    color: var(--color-ink);
+  }
+
+  /* Sections receive focus after a nav jump; they need no ring. */
+  section:focus,
+  footer:focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+}
+
+@layer components {
+  /* Condensed display face, set tight. Used for every headline. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: 0;
+    font-optical-sizing: auto;
+  }
+
+  /* Large sizes can sit tighter; at phone sizes descenders would collide. */
+  @media (min-width: 48rem) {
+    .display {
+      line-height: 0.88;
+      letter-spacing: -0.005em;
+    }
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+  }
+
+  /* A section that slides over the one before it. */
+  .sheet {
+    position: relative;
+    z-index: 10;
+    margin-top: -2rem;
+    border-radius: 2rem 2rem 0 0;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 2px;
+    transition: background-size 0.45s var(--ease-out-expo);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 2px;
+  }
+}
+
+/* The pulse that travels along the systems pipeline. */
+@keyframes travel {
+  from {
+    left: 0%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes agent-float {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.agent-float {
+  animation: agent-float 4.4s ease-in-out infinite;
+}
+
+.pulse-travel {
+  animation: travel 4.5s linear infinite;
+}
+
+.status-dot {
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-travel,
+  .status-dot,
+  .agent-float {
+    animation: none;
+  }
+  .pulse-travel {
+    display: none;
+  }
+}
