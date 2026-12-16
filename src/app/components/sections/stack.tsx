@@ -68,11 +68,11 @@ export function Stack() {
           first screen to the production deploy.
         </p>
 
-        <div className='mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-5'>
+        <div className='mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 sm:gap-y-12 lg:grid-cols-5'>
           {stack.map((group) => (
             <div key={group.name} className='border-t border-paper/30 pt-5'>
               <h3 className='display text-4xl text-amber'>{group.name}</h3>
-              <ul className='mt-5 space-y-1.5 text-lg'>
+              <ul className='mt-5 grid grid-cols-2 gap-x-6 gap-y-2 leading-snug sm:grid-cols-1 sm:gap-y-1.5 sm:text-lg'>
                 {group.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}

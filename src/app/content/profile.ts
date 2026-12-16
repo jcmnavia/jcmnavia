@@ -5,6 +5,10 @@ export const profile = {
   summary:
     'Senior full stack engineer. Co-founder engineer at Ciarem AI and engineer at Treble.ai. 8+ years shipping React, Node and Python products, now built and run with AI systems.',
   location: 'Medellín, Colombia. Remote.',
+  city: 'Medellín',
+  timeZone: 'America/Bogota',
+  utcOffset: 'UTC-5',
+  siteUrl: 'https://www.jcmn.dev',
   cvPath: '/files/Juan-Camilo-Marin-Navia-Resume.pdf',
   email: 'jcmnavia@gmail.com',
   phones: [

@@ -43,7 +43,7 @@ export function About() {
           </motion.div>
 
           <div>
-            <div className='max-w-[40rem] space-y-5 text-xl leading-relaxed'>
+            <div className='max-w-[40rem] space-y-5 text-lg leading-relaxed md:text-xl'>
               <p>
                 I’ve been into computers since I was a kid, and yes, I broke a
                 few finding out how they worked. I started building software at

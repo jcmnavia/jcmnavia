@@ -9,6 +9,7 @@ import {
 } from 'framer-motion';
 import {profile} from '@/app/content/profile';
 import {stages} from '@/app/content/loop';
+import {LocalTime} from '@/app/components/site/local-time';
 import {cn} from '@/app/lib/cn';
 import {usePrefersReducedMotion} from '@/app/lib/use-prefers-reduced-motion';
 
@@ -201,6 +202,10 @@ export function Hero() {
                 Download CV
               </a>
             </div>
+            <p className='mt-8 flex items-center gap-3 text-sm text-paper/75'>
+              <span className='status-dot h-2 w-2 shrink-0 rounded-full bg-amber' />
+              <LocalTime />
+            </p>
           </motion.div>
         </div>
 

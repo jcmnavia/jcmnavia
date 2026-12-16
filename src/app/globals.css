@@ -63,9 +63,17 @@
   .display {
     font-family: var(--font-display);
     font-weight: 900;
-    line-height: 0.88;
-    letter-spacing: -0.005em;
+    line-height: 0.96;
+    letter-spacing: 0;
     font-optical-sizing: auto;
+  }
+
+  /* Large sizes can sit tighter; at phone sizes descenders would collide. */
+  @media (min-width: 48rem) {
+    .display {
+      line-height: 0.88;
+      letter-spacing: -0.005em;
+    }
   }
 
   .shell {

@@ -65,7 +65,7 @@ export function Contact() {
           </ul>
         </div>
 
-        <p className='mt-24 flex flex-wrap justify-between gap-4 border-t border-paper/15 pt-6 text-sm text-paper/55'>
+        <p className='mt-16 flex flex-col gap-1.5 border-t md:mt-24 md:flex-row md:flex-wrap md:justify-between md:gap-4 border-paper/15 pt-6 text-sm text-paper/55'>
           <span>{profile.name}</span>
           <span>
             Last updated{' '}

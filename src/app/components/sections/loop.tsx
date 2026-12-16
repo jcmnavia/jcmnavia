@@ -61,8 +61,10 @@ function Workbench({
           </div>
         )}
         <div className='flex items-center justify-between gap-4 border-b border-paper/10 px-5 py-3 text-sm'>
-          <span className='font-mono text-paper'>{stage.file}</span>
-          <span className='flex items-center gap-2 text-paper/70'>
+          <span className='whitespace-nowrap font-mono text-paper'>
+            {stage.file}
+          </span>
+          <span className='flex items-center gap-2 text-right text-[0.8rem] leading-snug text-paper/70 sm:text-sm'>
             {stage.agentMark ? (
               <BrandMark name={stage.agentMark} className='h-4 w-auto' />
             ) : (
