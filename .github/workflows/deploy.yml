@@ -5,6 +5,11 @@ name: Node.js CI
 on:
   push:
     branches: [main]
+  # Rebuild weekly (Mondays, 09:00 UTC) so the GitHub contribution
+  # calendar stays current.
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
 
 jobs:
   build:

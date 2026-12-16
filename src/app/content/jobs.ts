@@ -1,65 +1,122 @@
 export type Job = {
-  title: string;
-  description: string;
-  place: string;
+  id: string;
+  company: string;
+  /** Short clarifier shown beside the company name. */
+  note?: string;
+  role: string;
   dates: string;
-  /** Path under /public to the company logo, or null to render a typeset card. */
-  image: string | null;
+  current?: boolean;
+  points: string[];
+  tags: string[];
+  /** Path under /public to the company logo, when one exists. */
+  logo?: string;
 };
 
 const jobs: Job[] = [
   {
-    title: 'Software Engineer',
-    description: `▪ Lead development of core features for a WhatsApp-first customer engagement product with CRM integrations, improving reliability and user experience, focused strongly on adoption and retention.
-\r▪ Enhanced CRM syncs and message workflows by implementing caching and robust error handling, reducing integration failures and production incidents.
-\r▪ Partner with product/design to ship features quickly while preserving quality through code reviews, automated tests, and architecture alignment.`,
-    place: 'Treble.ai',
-    dates: 'January 2025 – Present',
-    image: '/logos/treble.png',
+    id: 'ciarem',
+    company: 'Ciarem AI',
+    note: 'A Treble.ai company',
+    role: 'Co-founder engineer',
+    dates: 'Present',
+    current: true,
+    points: [
+      'Co-founding engineer of Ciarem AI, a Treble.ai subcompany building an omnichannel agentic chat platform, working across both teams at once.',
+      'Work across the whole product: a Python and FastAPI backend, a Next.js web app, an Expo mobile app and the AI agents behind them.',
+      'Build the agent layer with LangGraph, Pydantic AI and MCP, with retrieval on pgvector and every run traced and evaluated.',
+      'Run the engineering loop with AI in it: written specs and plans, coding agents in parallel worktrees, and an automated Claude review on every pull request before a human approves.',
+      'Ship the mobile app to the App Store and Google Play from CI, choosing between an over-the-air update and a new store build per change.',
+      'Built CRM integrations, n8n community nodes and Zapier integrations so customers can connect the product to the tools they already use.',
+    ],
+    tags: [
+      'FastAPI',
+      'Next.js 16',
+      'Expo',
+      'LangGraph',
+      'Pydantic AI',
+      'MCP',
+      'PostgreSQL',
+      'AWS',
+      'n8n',
+      'Zapier',
+    ],
   },
   {
-    title: 'Senior Full Stack Developer',
-    description: `▪ Owned end-to-end delivery of high-impact front-end features on a workforce analytics platform using React, with collaborative backend enhancements in Django.
-\r▪ Introduced structured planning, estimations, retrospectives, and technical standards to improve team predictability.
-\r▪ Built and maintained UI components in Storybook, improving consistency and speeding feature development.
-\r▪ Worked closely with backend engineers to ensure performance and resilience of shared services.`,
-    place: 'Headcount365',
-    dates: 'March 2023 – December 2024',
-    image: '/logos/headcount365.png',
+    id: 'treble',
+    company: 'Treble.ai',
+    role: 'Software Engineer',
+    dates: 'January 2025 to present',
+    current: true,
+    points: [
+      'Lead development of core features for a WhatsApp-first customer engagement product with CRM integrations, improving reliability and user experience with a strong focus on adoption and retention.',
+      'Enhanced CRM syncs and message workflows with caching and robust error handling, reducing integration failures and production incidents.',
+      'Partner with product and design to ship quickly while keeping quality high through code reviews, automated tests and architecture alignment.',
+    ],
+    tags: ['WhatsApp Business API', 'Meta APIs', 'HubSpot', 'React', 'Node.js'],
+    logo: '/logos/treble.png',
   },
   {
-    title: 'Mid Senior Full Stack Developer',
-    description: `▪ Delivered React Native applications with maps and in-app purchase flows deployed to iOS/Android.
-\r▪ Built backend APIs in Nest.js and maintained front-end React features across web projects.
-\r▪ Increased code reuse and UI consistency by adopting component-oriented development practices.`,
-    place: 'Red Valley S.A.S',
-    dates: 'February 2022 – July 2023',
-    image: '/logos/redvalley.png',
+    id: 'headcount365',
+    company: 'Headcount365',
+    role: 'Senior Full Stack Developer',
+    dates: 'March 2023 to December 2024',
+    points: [
+      'Owned end-to-end delivery of high-impact front-end features on a workforce analytics platform in React, with collaborative backend work in Django.',
+      'Introduced structured planning, estimations, retrospectives and technical standards to make the team more predictable.',
+      'Built and maintained UI components in Storybook, improving consistency and speeding up feature development.',
+      'Worked closely with backend engineers on the performance and resilience of shared services.',
+    ],
+    tags: ['React', 'Django', 'Storybook'],
+    logo: '/logos/headcount365.png',
   },
   {
-    title: 'Mid Senior Front-end Developer',
-    description: `▪ Built a design-system-ready UI component library using Rollup and emotion for a complex internal SSR application.
-\r▪ Implemented responsive, accessible UI components consumed across multiple product pages.`,
-    place: 'Huge Inc',
-    dates: 'August 2021 – February 2022',
-    image: '/logos/huge.png',
+    id: 'redvalley-2',
+    company: 'Red Valley',
+    role: 'Mid Senior Full Stack Developer',
+    dates: 'February 2022 to July 2023',
+    points: [
+      'Delivered React Native applications with maps and in-app purchase flows to iOS and Android.',
+      'Built backend APIs in Nest.js and maintained React features across web projects.',
+      'Increased code reuse and UI consistency through component-oriented development.',
+    ],
+    tags: ['React Native', 'Nest.js', 'In-app purchases'],
+    logo: '/logos/redvalley.png',
   },
   {
-    title: 'Junior Full Stack Developer',
-    description: `▪ Implemented server-side APIs with Nest.js (Fastify & Express) and delivered multiple React applications.
-\r▪ Created SEO optimized landing pages using Gatsby, improving organic traffic and lead generation.
-\r▪ Deployed services to AWS with Terraform, Docker, and CI workflows.`,
-    place: 'Red Valley S.A.S',
-    dates: 'May 2020 – August 2021',
-    image: '/logos/redvalley.png',
+    id: 'huge',
+    company: 'Huge Inc',
+    role: 'Mid Senior Front-end Developer',
+    dates: 'August 2021 to February 2022',
+    points: [
+      'Built a design-system-ready UI component library with Rollup and emotion for a complex internal SSR application.',
+      'Implemented responsive, accessible UI components used across multiple product pages.',
+    ],
+    tags: ['Design systems', 'Rollup', 'Accessibility'],
+    logo: '/logos/huge.png',
   },
   {
-    title: 'Junior Full Stack Developer',
-    description: `▪ Built front-end with Ionic + Angular and integrated with Django REST APIs.
-\r▪ Developed a React/GraphQL web app for payment projection and reporting, containerized with Docker.`,
-    place: 'Freelance Roles',
-    dates: 'May 2018 – May 2020',
-    image: null,
+    id: 'redvalley-1',
+    company: 'Red Valley',
+    role: 'Junior Full Stack Developer',
+    dates: 'May 2020 to August 2021',
+    points: [
+      'Implemented server-side APIs with Nest.js (Fastify and Express) and delivered multiple React applications.',
+      'Created SEO-optimized landing pages with Gatsby, improving organic traffic and lead generation.',
+      'Deployed services to AWS with Terraform, Docker and CI workflows.',
+    ],
+    tags: ['Nest.js', 'AWS', 'Terraform', 'Docker'],
+    logo: '/logos/redvalley.png',
+  },
+  {
+    id: 'freelance',
+    company: 'Freelance',
+    role: 'Junior Full Stack Developer',
+    dates: 'May 2018 to May 2020',
+    points: [
+      'Built front ends with Ionic and Angular, integrated with Django REST APIs.',
+      'Developed a React and GraphQL web app for payment projection and reporting, containerized with Docker.',
+    ],
+    tags: ['Angular', 'Django', 'GraphQL'],
   },
 ];
 

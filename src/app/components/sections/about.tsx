@@ -1,65 +1,99 @@
+'use client';
+
 import Image from 'next/image';
+import {motion} from 'framer-motion';
+import education from '@/app/content/education';
 import {profile} from '@/app/content/profile';
-import {SectionHeading} from '@/app/components/primitives/section-heading';
-import {ScrawlText} from '@/app/components/primitives/scrawl-text';
-import {Reveal} from '@/app/components/motion/reveal';
+import {MaskHeading} from '@/app/components/site/mask-heading';
 
 export function About() {
   return (
-    <section
-      id='about'
-      className='mx-auto max-w-6xl px-6 py-[clamp(5rem,12vh,9rem)]'
-    >
-      <SectionHeading kicker={`// ${profile.title}`}>
-        Yep! This is <em>me</em> 😎
-      </SectionHeading>
+    <section id='about' className='sheet bg-paper text-ink'>
+      <div className='shell py-24 md:py-36'>
+        <MaskHeading
+          lines={['The person', 'behind it']}
+          className='text-[clamp(3rem,9vw,8.5rem)]'
+        />
 
-      <div className='mt-14 grid gap-12 md:grid-cols-[1fr_auto] md:items-start'>
-        <div className='max-w-[68ch] space-y-5 font-body text-base leading-relaxed text-foreground/85'>
-          <p>
-            I am a person always interested in learning and improving myself in
-            every way. I&apos;m passionate in what I do and always give my best
-            no matter what.
-          </p>
-          <p>
-            I&apos;ve been always into computers and stuff (oh, I did... explore
-            into some computers - Yes, I broke them 😅). I really believe in
-            self-taught learning, that&apos;s why even since I started the
-            university, I took the knowledge to the next level and put into real
-            world situations, getting that extra experience that gave me a
-            boost. Now I&apos;m proud to say that I&apos;ve become a great
-            developer, I&apos;ve so much to offer and still so much to learn. My
-            journey started at 17th years-old and I don&apos;t expect it to end
-            soon, on the contrary, here I am looking for challenges!
-          </p>
-          <p>
-            I also love reading books -- don&apos;t tell me you don&apos;t like
-            Harry Potter 🫣, I love practicing tennis 🎾, I&apos;m a photographer
-            when I have the chance 📸 and... yeah, I think that&apos;s it. Ah, I
-            also like to paint 🎨.
-          </p>
-          <p className='pt-2'>
-            <ScrawlText rotate={-1}>
-              Feel free to reach out — coffee, tennis, or that amazing idea
-              you have. Anything, really!
-            </ScrawlText>
-          </p>
-        </div>
-
-        <Reveal>
-          <div
-            className='rounded-md border border-border bg-card p-3 shadow-md'
-            style={{transform: 'rotate(3deg)'}}
+        <div className='mt-14 grid gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-20'>
+          {/* The photo is uncovered by a wipe the first time it is seen. */}
+          <motion.div
+            initial='hidden'
+            whileInView='shown'
+            viewport={{once: true, amount: 0.3}}
           >
-            <Image
-              src='/images/me.jpg'
-              alt='Juan Camilo, smiling'
-              width={300}
-              height={360}
-              className='h-auto w-[240px] object-cover'
-            />
+            <motion.div
+              className='overflow-hidden rounded-3xl bg-fog'
+              variants={{
+                hidden: {clipPath: 'inset(100% 0% 0% 0% round 24px)'},
+                shown: {
+                  clipPath: 'inset(0% 0% 0% 0% round 24px)',
+                  transition: {duration: 1.1, ease: [0.16, 1, 0.3, 1]},
+                },
+              }}
+            >
+              <Image
+                src='/images/me.jpg'
+                alt='Juan Camilo Marín Navia'
+                width={960}
+                height={1200}
+                className='aspect-[4/5] h-auto w-full object-cover'
+              />
+            </motion.div>
+          </motion.div>
+
+          <div>
+            <div className='max-w-[40rem] space-y-5 text-xl leading-relaxed'>
+              <p>
+                I’ve been into computers since I was a kid, and yes, I broke a
+                few finding out how they worked. I started building software at
+                17 and never stopped.
+              </p>
+              <p className='text-ink/75'>
+                I learn by doing. All through university I took what I studied
+                straight into real projects, and that habit is why I moved into
+                AI engineering early. I care about clean code, a good developer
+                experience and results you can measure.
+              </p>
+              <p className='text-ink/75'>
+                Away from the keyboard I read a lot (Harry Potter still counts),
+                play tennis, take photos when I get the chance, and paint.
+              </p>
+            </div>
+
+            <div className='mt-14 grid gap-10 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]'>
+              <div>
+                <h3 className='display text-3xl'>Education</h3>
+                <ul className='mt-4 divide-y divide-ink/15 border-y border-ink/15'>
+                  {education.map((e) => (
+                    <li key={e.title} className='py-4'>
+                      <p className='font-semibold'>{e.title}</p>
+                      <p className='text-ink/70'>
+                        {e.school}, {e.place}
+                      </p>
+                      <p className='text-sm text-ink/60'>
+                        {e.dates}
+                        {e.detail ? `. ${e.detail}` : ''}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className='display text-3xl'>Languages</h3>
+                <ul className='mt-4 divide-y divide-ink/15 border-y border-ink/15'>
+                  {profile.languages.map((l) => (
+                    <li key={l.name} className='py-4'>
+                      <p className='font-semibold'>{l.name}</p>
+                      <p className='text-ink/70'>{l.level}</p>
+                    </li>
+                  ))}
+                </ul>
+                <p className='mt-6 text-ink/70'>{profile.location}</p>
+              </div>
+            </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

@@ -1,44 +1,43 @@
-import type {Metadata} from 'next';
-import {
-  Bricolage_Grotesque,
-  Spectral,
-  Hanken_Grotesk,
-  Geist_Mono,
-} from 'next/font/google';
+import type {Metadata, Viewport} from 'next';
+import {Big_Shoulders, Instrument_Sans, JetBrains_Mono} from 'next/font/google';
 import './globals.css';
-import {ThemeProvider} from './lib/theme-provider';
-import {ParallaxBackdrop} from './components/parallax/parallax-backdrop';
+import {MotionRoot} from './components/site/motion-root';
+import {AnchorScroll} from './components/site/anchor-scroll';
 
-const bricolage = Bricolage_Grotesque({
+const shoulders = Big_Shoulders({
   subsets: ['latin'],
-  weight: ['400', '600', '800'],
-  variable: '--font-bricolage',
+  axes: ['opsz'],
+  variable: '--font-shoulders',
+  display: 'swap',
+  adjustFontFallback: false,
+});
+const instrument = Instrument_Sans({
+  subsets: ['latin'],
+  variable: '--font-instrument',
   display: 'swap',
 });
-const spectral = Spectral({
+const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500'],
-  style: ['italic'],
-  variable: '--font-spectral',
+  weight: ['400', '600'],
+  variable: '--font-jetbrains',
   display: 'swap',
 });
-const hanken = Hanken_Grotesk({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-hanken',
-  display: 'swap',
-});
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  weight: ['500', '700'],
-  variable: '--font-geist-mono',
-  display: 'swap',
-});
+
+const description =
+  'Senior full stack engineer and co-founder engineer at Ciarem AI. I build React, Node and Python products with AI systems and agents in the engineering loop.';
 
 export const metadata: Metadata = {
-  title: 'Juan Camilo Marín Navia — Full Stack JS Engineer',
-  description:
-    'Full Stack JavaScript engineer with 7+ years building production web and mobile across React, Node, AWS and React Native.',
+  title: 'Juan Camilo Marín Navia, senior full stack engineer',
+  description,
+  openGraph: {
+    title: 'Juan Camilo Marín Navia, senior full stack engineer',
+    description,
+    type: 'website',
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#2036e6',
 };
 
 export default function RootLayout({
@@ -49,19 +48,11 @@ export default function RootLayout({
   return (
     <html
       lang='en'
-      className={`${bricolage.variable} ${spectral.variable} ${hanken.variable} ${geistMono.variable}`}
-      suppressHydrationWarning
+      className={`${shoulders.variable} ${instrument.variable} ${jetbrains.variable}`}
     >
       <body>
-        <ThemeProvider
-          attribute='class'
-          defaultTheme='system'
-          enableSystem
-          disableTransitionOnChange
-        >
-          <ParallaxBackdrop />
-          {children}
-        </ThemeProvider>
+        <AnchorScroll />
+        <MotionRoot>{children}</MotionRoot>
       </body>
     </html>
   );
